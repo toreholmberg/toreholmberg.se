@@ -1,2 +1,4 @@
 node_modules/
 dist/
+resume/.env.local
+resume/tore-holmberg-resume-private.pdf

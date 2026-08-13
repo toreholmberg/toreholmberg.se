@@ -12,6 +12,13 @@ Personal resume/portfolio site. Single-page, no framework.
 
 Open `index.html` directly in a browser — no build step needed for local work.
 
+The PDF resumes live in [`resume/`](resume/) and are generated from structured data:
+
+```sh
+pnpm resume:public  # public email, no phone
+pnpm resume         # private email and phone from resume/.env.local
+```
+
 ## Build & Deploy
 
 ```sh
