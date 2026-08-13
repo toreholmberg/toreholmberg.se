@@ -4,13 +4,17 @@
   "type": "module",
   "scripts": {
     "build": "mkdir -p dist && html-minifier-terser --collapse-whitespace --remove-comments --minify-css true --minify-js true index.html -o dist/index.html && cp -r public/. dist/",
-    "deploy": "pnpm build && wrangler pages deploy ./dist"
+    "deploy": "pnpm build && wrangler pages deploy ./dist",
+    "resume": "node resume/generate.mjs private",
+    "resume:public": "node resume/generate.mjs public",
+    "test:resume": "node --test resume/generate.test.mjs"
   },
   "packageManager": "pnpm@10.32.1",
   "dependencies": {
     "wrangler": "^4.75.0"
   },
   "devDependencies": {
-    "html-minifier-terser": "^7.2.0"
+    "html-minifier-terser": "^7.2.0",
+    "pdfkit": "^0.19.1"
   }
 }
