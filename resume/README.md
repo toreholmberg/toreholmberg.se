@@ -34,17 +34,24 @@ Then replace the placeholders in `.env.local` with the private email and phone. 
 
 ## Files
 
-- `data.mjs` contains public contact details and the shared resume content.
+- `data.mjs` contains public contact details and the shared PDF and website content.
 - `.env.example` documents the private contact settings without real values.
 - `.env.local` contains the real private email and phone and is ignored by Git.
 - `generate.mjs` contains only the PDF layout and rendering code.
+- `generate-web.mjs` renders the concise website intro, experience, and education into marked regions in `index.html`.
 - `generate.test.mjs` verifies wrapping, source-data shape, contact privacy, and output paths.
+- `generate-web.test.mjs` verifies the website role set, concise descriptions, and generated markup.
 - `tore-holmberg-resume.pdf` is the public generated artifact.
 - `tore-holmberg-resume-private.pdf` is the ignored private artifact.
 
-Keeping the content separate from the PDF layout is the first step toward using the same role data for the website. The website can later select shorter descriptions from the shared data while the PDF continues to use the complete bullets.
+Each relevant role keeps its concise `websiteEntries` beside the detailed PDF data.
+The website generator uses those short entries plus the shared education records,
+while the PDF generator continues to use technologies and complete bullets. Run
+`pnpm generate:web` after changing shared content; tests fail if the checked-in website
+markup is stale.
 
-For that follow-up, a practical shape is to add a short website summary to each relevant role in `data.mjs`, then generate or hydrate the site's experience markup from the same objects. The detailed `bullets` remain PDF-only while the short summary remains website-only.
+The website build copies `tore-holmberg-resume.pdf` into `dist/` for the header link.
+Keeping the canonical generated PDF here avoids a duplicate artifact under `public/`.
 
 ## Requirements
 

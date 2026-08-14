@@ -10,7 +10,16 @@ Personal resume/portfolio site. Single-page, no framework.
 
 ## Development
 
-Open `index.html` directly in a browser — no build step needed for local work.
+Open `index.html` directly in a browser — no build step needed for local work. The
+intro, experience, and education sections are generated from the shared data in
+`resume/data.mjs`:
+
+```sh
+pnpm generate:web
+```
+
+The generated markup stays checked into `index.html`, so direct browser previews
+continue to work. `pnpm build` runs the generator automatically before minifying.
 
 The PDF resumes live in [`resume/`](resume/) and are generated from structured data:
 
@@ -26,4 +35,5 @@ pnpm build    # minifies index.html → dist/
 pnpm deploy   # build + deploy to Cloudflare Pages
 ```
 
-The build copies `public/` (favicons, manifests) into `dist/` alongside the minified HTML.
+The build copies `public/` (favicons, manifests) and the canonical public resume PDF
+from `resume/` into `dist/` alongside the minified HTML.

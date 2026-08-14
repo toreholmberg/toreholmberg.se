@@ -32,6 +32,10 @@ const layout = {
 
 layout.bodyWidth = layout.right - layout.bodyX;
 
+export function getPdfExperience() {
+  return resume.experience.filter((company) => company.pdf !== false);
+}
+
 export function getOutputPath(mode) {
   if (mode === "public") {
     return path.join(resumeDir, "tore-holmberg-resume.pdf");
@@ -361,6 +365,7 @@ export async function generate(mode) {
   }
   const contact = getContact(mode);
   const outputPath = getOutputPath(mode);
+  const experience = getPdfExperience();
 
   const doc = new PDFDocument({
     autoFirstPage: false,
@@ -387,9 +392,9 @@ export async function generate(mode) {
   y = drawSkills(doc, y);
   drawSectionLabel(doc, "Work experience", y);
   y -= 12;
-  y = drawCompany(doc, resume.experience[0].company, resume.experience[0].roles, y);
+  y = drawCompany(doc, experience[0].company, experience[0].roles, y);
   y += 12;
-  y = drawCompany(doc, resume.experience[1].company, resume.experience[1].roles.slice(0, 2), y);
+  y = drawCompany(doc, experience[1].company, experience[1].roles.slice(0, 2), y);
   if (y < 28) {
     throw new Error(`Page 1 content overflowed: ${y.toFixed(1)}`);
   }
@@ -398,9 +403,9 @@ export async function generate(mode) {
   y = drawRunningHeader(doc);
   drawSectionLabel(doc, "Work experience (continued)", y);
   y -= 24;
-  y = drawCompany(doc, resume.experience[1].company, resume.experience[1].roles.slice(2), y);
-  y = drawCompany(doc, resume.experience[2].company, resume.experience[2].roles, y);
-  y = drawCompany(doc, resume.experience[3].company, resume.experience[3].roles, y);
+  y = drawCompany(doc, experience[1].company, experience[1].roles.slice(2), y);
+  y = drawCompany(doc, experience[2].company, experience[2].roles, y);
+  y = drawCompany(doc, experience[3].company, experience[3].roles, y);
   y = drawEducation(doc, y);
   if (y < 32) {
     throw new Error(`Page 2 content overflowed: ${y.toFixed(1)}`);
