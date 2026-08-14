@@ -104,7 +104,7 @@ test("website role descriptions stay concise and aligned with the detailed resum
     ),
     {
       "Co-founder":
-        "Bootstrapping a platform for independent artists while owning product, design, engineering, and infrastructure from concept to alpha.",
+        "Bootstrapping a platform for independent artists and owning product, design, engineering, and infrastructure from concept to alpha.",
       "Staff Software Engineer":
         "Led onboarding and activation engineering in Square's Growth org, improving conversion.",
       "Engineering Manager":
