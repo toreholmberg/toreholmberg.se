@@ -56,7 +56,7 @@ export const resume = {
               title: "Co-founder",
               dates: "2026–Present",
               description:
-                "Bootstrapping a platform for independent artists and owning product, design, engineering, and infrastructure from concept to alpha.",
+                "Bootstrapping a platform for independent artists. Owning product, design, engineering, and infrastructure from concept to alpha.",
             },
           ],
         },
