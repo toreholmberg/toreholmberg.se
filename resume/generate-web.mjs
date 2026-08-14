@@ -95,7 +95,7 @@ export function generateWebsite() {
   let updated = replaceGeneratedRegion(
     source,
     "summary",
-    renderWebsiteSummary(resume.websiteSummary),
+    renderWebsiteSummary(resume.summary),
   );
   updated = replaceWebsiteExperience(
     updated,

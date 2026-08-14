@@ -21,14 +21,13 @@ const publicResumePath = path.join(
   "tore-holmberg-resume.pdf",
 );
 
-test("website intro stays concise while matching the detailed resume", () => {
-  const markup = renderWebsiteSummary(resume.websiteSummary);
+test("website intro matches the PDF resume", () => {
+  const markup = renderWebsiteSummary(resume.summary);
 
   assert.equal(
     markup,
-    '    <p class="summary">Engineering leader and frontend-leaning full-stack engineer with experience across product, platform, growth, and creative technology.</p>',
+    '    <p class="summary">Engineering leader and frontend-leaning full-stack engineer with experience across product, platform, growth, and creative technology. Combines staff-level technical depth, engineering management experience, and strong design and UX judgment to help cross-functional teams turn ideas into polished, shippable products.</p>',
   );
-  assert.ok(resume.summary.startsWith(resume.websiteSummary));
 });
 
 test("website education renders directly from the shared resume data", () => {
@@ -105,13 +104,13 @@ test("website role descriptions stay concise and aligned with the detailed resum
     ),
     {
       "Co-founder":
-        "Building a platform for independent artists while owning product, design, engineering, and infrastructure from concept to alpha.",
+        "Bootstrapping a platform for independent artists while owning product, design, engineering, and infrastructure from concept to alpha.",
       "Staff Software Engineer":
-        "Led onboarding and activation engineering for Square's Growth org, improving conversion, performance, observability, and delivery.",
+        "Led onboarding and activation engineering in Square's Growth org, improving conversion.",
       "Engineering Manager":
-        "Set the strategy for Square's public web platform and led its modernization, CDN migration, publishing improvements, and team growth.",
+        "Set the strategy for Square's public web platform in the Growth org and led its modernization, publishing improvements, and team growth.",
       "Design Technology Lead":
-        "Founded Square's Design Technology discipline and scaled the team from 2 to 10 in six months, establishing its recruiting process and career path.",
+        "Founded Square's Design Technology discipline, scaled the team, and established its recruiting process and career path.",
       "Tech Director":
         "Directed client projects from scoping through launch while recruiting and mentoring engineers and leading hands-on full-stack, DevOps, and systems work.",
       "Tech Lead":
@@ -172,7 +171,7 @@ test("checked-in website content matches the shared resume data", () => {
   let expected = replaceGeneratedRegion(
     source,
     "summary",
-    renderWebsiteSummary(resume.websiteSummary),
+    renderWebsiteSummary(resume.summary),
   );
   expected = replaceWebsiteExperience(
     expected,

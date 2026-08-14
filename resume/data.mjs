@@ -12,8 +12,6 @@ export const resume = {
   },
   summary:
     "Engineering leader and frontend-leaning full-stack engineer with experience across product, platform, growth, and creative technology. Combines staff-level technical depth, engineering management experience, and strong design and UX judgment to help cross-functional teams turn ideas into polished, shippable products.",
-  websiteSummary:
-    "Engineering leader and frontend-leaning full-stack engineer with experience across product, platform, growth, and creative technology.",
   skills: [
     {
       label: "Languages & frameworks",
@@ -58,7 +56,7 @@ export const resume = {
               title: "Co-founder",
               dates: "2026–Present",
               description:
-                "Building a platform for independent artists while owning product, design, engineering, and infrastructure from concept to alpha.",
+                "Bootstrapping a platform for independent artists while owning product, design, engineering, and infrastructure from concept to alpha.",
             },
           ],
         },
@@ -89,7 +87,7 @@ export const resume = {
               title: "Staff Software Engineer",
               dates: "2024–2026",
               description:
-                "Led onboarding and activation engineering for Square's Growth org, improving conversion, performance, observability, and delivery.",
+                "Led onboarding and activation engineering in Square's Growth org, improving conversion.",
             },
           ],
         },
@@ -112,7 +110,7 @@ export const resume = {
               title: "Engineering Manager",
               dates: "2021–2024",
               description:
-                "Set the strategy for Square's public web platform and led its modernization, CDN migration, publishing improvements, and team growth.",
+                "Set the strategy for Square's public web platform in the Growth org and led its modernization, publishing improvements, and team growth.",
             },
           ],
         },
@@ -132,7 +130,7 @@ export const resume = {
               title: "Design Technology Lead",
               dates: "2018–2021",
               description:
-                "Founded Square's Design Technology discipline and scaled the team from 2 to 10 in six months, establishing its recruiting process and career path.",
+                "Founded Square's Design Technology discipline, scaled the team, and established its recruiting process and career path.",
             },
           ],
         },
