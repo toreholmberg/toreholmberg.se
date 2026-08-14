@@ -1,4 +1,5 @@
 node_modules/
 dist/
+.wrangler/
 resume/.env.local
 resume/tore-holmberg-resume-private.pdf
