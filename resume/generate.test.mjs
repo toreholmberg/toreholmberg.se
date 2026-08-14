@@ -9,6 +9,7 @@ import { resume } from "./data.mjs";
 import {
   getContact,
   getOutputPath,
+  getPdfExperience,
   parsePrivateContact,
   wrapText,
 } from "./generate.mjs";
@@ -43,6 +44,18 @@ test("shared resume data includes every section used by the PDF", () => {
   assert.equal(resume.experience[1].roles.length, 3);
   assert.equal(resume.skills.length, 4);
   assert.equal(resume.education.length, 2);
+});
+
+test("PDF experience excludes website-only companies", () => {
+  assert.deepEqual(
+    getPdfExperience().map((company) => company.company),
+    [
+      "Early-stage music-tech venture",
+      "Square / Block",
+      "Your Majesty",
+      "AKQA",
+    ],
+  );
 });
 
 test("public contact uses the website email and omits the phone", () => {

@@ -2,13 +2,15 @@
 
 ## Project overview
 
-Single-page personal resume for Tore Holmberg. One source file: `index.html`.
-No framework, no bundler, no JS. Inline CSS only.
+Single-page personal resume for Tore Holmberg. No framework or bundler. The page uses
+inline CSS and a small inline text-scramble animation.
 
 ## File structure
 
 ```
 index.html        source — human-readable, edit this
+resume/data.mjs   shared PDF and website content
+resume/generate-web.mjs  generates summary, experience, and education in index.html
 public/           static assets (favicons, manifest, browserconfig)
 dist/             build output — do not edit, gitignored
 build.js          does not exist — build is a package.json one-liner
@@ -17,7 +19,8 @@ build.js          does not exist — build is a package.json one-liner
 ## Build
 
 ```sh
-pnpm build    # html-minifier-terser → dist/index.html + copies public/
+pnpm generate:web  # refreshes generated website content from resume/data.mjs
+pnpm build    # generates content, minifies HTML, copies public/ and public resume PDF
 pnpm deploy   # build + wrangler pages deploy ./dist
 ```
 
@@ -47,7 +50,8 @@ Generic, reusable class names — no content-specific names like `.role` or `.ed
 
 ## Editing guidelines
 
-- Keep it simple. No animations, no JS, no frills.
+- Keep it simple. Preserve the existing text-scramble animation; avoid extra JS or frills.
+- Edit generated website content in `resume/data.mjs`, not directly inside the generated markers in `index.html`.
 - The source file should always be readable and well-formatted.
 - Only `dist/index.html` is minified — never minify the source.
 - Do not add new dependencies without a good reason.
